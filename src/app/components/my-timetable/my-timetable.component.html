@@ -1,0 +1,57 @@
+<h1>Mijn Rooster</h1>
+
+@if (trainingSchedules().length > 0) {
+  <table>
+    <thead>
+      <tr>
+        <th>Startdatum</th>
+        <th>Einddatum</th>
+        <th>Trainer</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (trainingSchedule of trainingSchedules(); track trainingSchedule.id) {
+        <tr>
+          <td>{{ trainingSchedule.startDate }}</td>
+          <td>{{ trainingSchedule.endDate }}</td>
+          <td>{{ trainingSchedule.trainer.name }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Tijd</th>
+        <th>Duur</th>
+        <th>Veld</th>
+        <th>Afgelast</th>
+        <th>Reden</th>
+      </tr>
+    </thead>
+    <tbody>
+        @for (trainingSchedule of trainingSchedules(); track trainingSchedule.id) {
+            @for (timeSlot of trainingSchedule.timeSlots; track timeSlot.id) {
+                <tr>
+                    <td>{{ timeSlot.date }}</td>
+                    <td>{{ timeSlot.time }}</td>
+                    <td>{{ timeSlot.duration }}</td>
+                    <td>{{ timeSlot.court }}</td>
+                    <td>
+                        @if (timeSlot.isCancelled) {
+                            Ja
+                        } @else {
+                            Nee
+                        }
+                    </td>
+                    <td>{{ timeSlot.cancellationReason }}</td>
+                </tr>
+            }
+        }
+    </tbody>
+  </table>
+} @else {
+    <p>Nog geen trainingschema's om weer te geven</p>
+}

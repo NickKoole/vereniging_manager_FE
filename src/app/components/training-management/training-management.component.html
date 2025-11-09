@@ -1,0 +1,40 @@
+<h1>Trainingschema's</h1>
+
+@if (trainingSchedules().length > 0) {
+  <table>
+    <thead>
+      <tr>
+        <th>Startdatum</th>
+        <th>Einddatum</th>
+        <th>Trainees</th>
+        <th>Trainer</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (trainingSchedule of trainingSchedules(); track trainingSchedule.id) {
+        <tr>
+          <td>{{ trainingSchedule.startDate }}</td>
+          <td>{{ trainingSchedule.endDate }}</td>
+          <td>
+            @if (getTrainees(trainingSchedule.id).length > 0) {
+              @for (trainee of trainingSchedule.trainees; track $index) {
+                <div>{{ trainee.name }}</div>
+              }
+            } @else {
+              Nog geen trainees toegewezen
+            }
+          </td>
+          <td>
+          @if (getTrainer(trainingSchedule.id)) {
+            {{ trainingSchedule.trainer.name }}
+          } @else {
+            Nog geen trainer toegewezen
+          }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+    <p>Nog geen trainingen om weer te geven</p>
+}

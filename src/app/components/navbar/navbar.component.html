@@ -1,0 +1,26 @@
+<nav>
+    <ul>
+        <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+        @if (hasRole('ROLE_TRAINEE')) {
+            <li><a routerLink="/rooster" routerLinkActive="active">Rooster</a></li>
+        }
+        @if (hasRole('ROLE_TRAINER')) {
+            <li><a routerLink="/trainingschemas" routerLinkActive="active">Trainingschema's</a></li>
+        }
+        @if (hasRole('ROLE_ADMIN')) {
+            <li><a routerLink="/trainingen-beheren" routerLinkActive="active">Trainingen beheren</a></li>
+            <li><a routerLink="/gebruikers-beheren" routerLinkActive="active">Gebruikers beheren</a></li>
+        }        
+        <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+    </ul>
+
+    @if (!isLoggedIn()) {
+        <form (ngSubmit)="login()" #loginForm="ngForm">
+            <input type="text" name="email" [(ngModel)]="email" placeholder="Emailadres" required>
+            <input type="password" name="password" [(ngModel)]="password" placeholder="Wachtwoord" required>
+            <button type="submit">Login</button>
+        </form>
+    } @else {
+        <button (click)="logout()">Logout</button>
+    }    
+</nav>

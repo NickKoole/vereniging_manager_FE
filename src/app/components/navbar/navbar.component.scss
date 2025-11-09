@@ -1,0 +1,94 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #006b5e;
+  padding: 1rem 2rem;
+  margin-bottom: 2rem;
+
+    button {
+        font-family: 'Segoe UI', sans-serif;
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: background-color 0.2s, color 0.2s;
+        background: none;
+        background-color: #00bfa5;
+        border: none;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #004d40;
+        }
+    }
+
+    form {
+        margin-left: 2rem;
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+
+        input {
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.9rem;
+            outline: none;
+            width: 150px;
+            }
+
+        input[type="password"] {
+            width: 130px;
+        }
+
+        button {
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            background-color: #00bfa5;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+
+            &:hover {
+            background-color: #004d40;
+            }
+        }
+    }
+
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1; 
+    }
+
+    li {
+        a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background-color 0.2s, color 0.2s;
+            background: none;
+            border: none;
+            cursor: pointer;
+
+            &:hover {
+                background-color: #004d40;
+                color: #ffffff;
+            }
+
+            &.active {
+                background-color: #00bfa5;
+                color: #ffffff;
+            }
+        }
+    }
+}

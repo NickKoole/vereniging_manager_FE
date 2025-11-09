@@ -1,0 +1,78 @@
+<h1>Gebruikers</h1>
+
+<button class="button-create">Nieuwe gebruiker</button>
+
+@if (users().length > 0) {
+  <table>
+    <thead>
+      <tr>
+        <th>Naam</th>
+        <th>Bondsnummer</th>
+        <th>Email</th>
+        <th>Telefoon</th>
+        <th>Rating</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users(); track user.email) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.membershipNumber }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phoneNumber }}</td>
+          <td>{{ user.rating }}</td>
+          <td><button (click)="openEditModal(user)">Pas aan</button><button class="button-delete" (click)="openDeleteModal(user)">Verwijderen</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>  
+} @else {
+    <p>Nog geen gebruikers om weer te geven</p>
+}
+
+<app-modal [isOpen]="showDeleteModal" [title]="'Gebruiker verwijderen'" (close)="closeModal()">
+  @if (selectedUser) {
+    <p>
+      Gebruiker <strong>{{ selectedUser.name }}</strong> met emailadres <strong>{{ selectedUser.email }}</strong> wordt verwijderd.<br><br>
+      Weet u het zeker?
+    </p>
+    <div class="button-group">
+      <button (click)="confirmDelete()" class="button-delete">Verwijder</button>
+      <button (click)="closeModal()">Annuleer</button>      
+    </div>
+  }
+</app-modal>
+
+<app-modal [isOpen]="showEditModal" [title]="'Gebruiker aanpassen'" (close)="closeModal()">
+  @if (selectedUser) {
+    <form #editForm="ngForm" (ngSubmit)="confirmEdit()">
+      
+      <div class="form-field">
+        <label>Naam:</label>
+        <input type="text" [(ngModel)]="editUser.name" name="name" required>
+      </div>
+      
+      <div class="form-field">
+        <label>Email:</label>
+        <input type="email" [(ngModel)]="editUser.email" name="email" required>
+      </div>
+      
+      <div class="form-field">
+        <label>Telefoon:</label>
+        <input type="text" [(ngModel)]="editUser.phoneNumber" name="phone">
+      </div>
+      
+      <div class="form-field">
+        <label>Rating:</label>
+        <input type="number" [(ngModel)]="editUser.rating" name="rating" min="1" max="9">
+      </div>
+      
+      <div class="button-group">
+        <button class="button-new">Opslaan</button>
+        <button (click)="closeModal()">Annuleer</button>
+      </div>
+      
+    </form>
+  }
+</app-modal>

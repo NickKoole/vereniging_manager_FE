@@ -1,0 +1,64 @@
+<h1>Mijn Rooster</h1>
+
+@if (trainingSchedules().length > 0) {
+  <table>
+    <thead>
+      <tr>
+        <th>Startdatum</th>
+        <th>Einddatum</th>
+        <th>Trainees</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (trainingSchedule of trainingSchedules(); track trainingSchedule.id) {
+        <tr>
+            <td>{{ trainingSchedule.startDate }}</td>
+            <td>{{ trainingSchedule.endDate }}</td>
+            <td>
+            @if (trainingSchedule.trainees.length > 0) {
+              @for (trainee of trainingSchedule.trainees; track $index) {
+                <div>{{ trainee.name }}</div>
+            }
+            } @else {
+              Nog geen trainees toegewezen
+            }
+            </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Tijd</th>
+        <th>Duur</th>
+        <th>Veld</th>
+        <th>Afgelast</th>
+        <th>Reden</th>
+      </tr>
+    </thead>
+    <tbody>
+        @for (trainingSchedule of trainingSchedules(); track trainingSchedule.id) {
+            @for (timeSlot of trainingSchedule.timeSlots; track timeSlot.id) {
+                <tr>
+                    <td>{{ timeSlot.date }}</td>
+                    <td>{{ timeSlot.time }}</td>
+                    <td>{{ timeSlot.duration }}</td>
+                    <td>{{ timeSlot.court }}</td>
+                      @if (timeSlot.isCancelled) {
+                        <td>Ja</td>
+                        <td>{{ timeSlot.cancellationReason }}</td>                            
+                      } @else {
+                        <td>Nee</td>
+                        <td>N.v.t.</td>
+                      }
+                </tr>
+            }
+        }
+    </tbody>
+  </table>
+} @else {
+    <p>Nog geen roosters om weer te geven</p>
+}
